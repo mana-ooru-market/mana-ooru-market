@@ -718,19 +718,19 @@
           <div style="font-size:12px; color:#1b365d; font-weight:bold;">📲 UPI Payment Options (SSS GARS PVT LTD):</div>
 
           <div class="upi-mode-tabs">
-            <button type="button" id="tabUpiPhone" class="upi-mode-btn active" onclick="switchUpiMode('phone')">Phone Number</button>
-            <button type="button" id="tabUpiId" class="upi-mode-btn" onclick="switchUpiMode('id')">UPI ID</button>
+            <button type="button" id="tabUpiId" class="upi-mode-btn active" onclick="switchUpiMode('id')">UPI ID</button>
+            <button type="button" id="tabUpiPhone" class="upi-mode-btn" onclick="switchUpiMode('phone')">PhonePe Number</button>
             <button type="button" id="tabUpiQr" class="upi-mode-btn" onclick="switchUpiMode('qr')">QR Code</button>
           </div>
 
           <div class="upi-mode-panel">
             <div class="merchant-upi-row">
-              <span id="upiModeValue" style="font-size:14px; font-weight:bold; color:#000;">7799873161</span>
+              <span id="upiModeValue" style="font-size:14px; font-weight:bold; color:#000;">7799873161-2@ybl</span>
               <button type="button" class="copy-upi-btn" onclick="copyCurrentUpiValue()">Copy</button>
             </div>
             <div id="upiQrBox" style="display:none; text-align:center; margin-top:8px;">
               <img src="qr.jpeg" alt="UPI QR Code" style="width:160px; height:160px; object-fit:contain; border:1px solid #ddd; border-radius:6px;" onerror="this.style.display='none'; document.getElementById('qrFallbackText').style.display='block';">
-              <div id="qrFallbackText" style="display:none; font-size:12px; color:#b02a37;">QR image (qr.jpeg) ఇంకా upload కాలేదు — పైన Phone Number / UPI ID వాడండి.</div>
+              <div id="qrFallbackText" style="display:none; font-size:12px; color:#b02a37;">QR image (qr.jpeg) ఇంకా upload కాలేదు — పైన UPI ID / PhonePe Number వాడండి.</div>
             </div>
           </div>
 
@@ -739,12 +739,9 @@
           </a>
 
           <div class="policy-box">
-            <strong>Note:</strong> Pay చేసిన వెంటనే WhatsApp లో payment screenshot share చేయండి (లేదా కింద UTR / Transaction ID నమోదు చేయండి).
+            <strong>Note:</strong> Pay చేసిన వెంటనే WhatsApp లో payment screenshot share చేయండి.
           </div>
         </div>
-
-        <label>మీ UTR / Transaction ID (చెల్లింపు తర్వాత):</label>
-        <input type="text" id="custUpi" placeholder="ఉదా: 435612345678 (లేదా screenshot WhatsApp లో పంపండి)">
       </div>
 
       <button class="place-order-btn" onclick="submitOrder()">
@@ -798,7 +795,7 @@
   
   let cart = [];
   let currentCategory = 'all';
-  let currentUpiMode = 'phone';
+  let currentUpiMode = 'id';
 
   function getCartTotal() {
     return cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
@@ -806,7 +803,7 @@
 
   function switchUpiMode(mode) {
     currentUpiMode = mode;
-    const modes = { phone: 'tabUpiPhone', id: 'tabUpiId', qr: 'tabUpiQr' };
+    const modes = { id: 'tabUpiId', phone: 'tabUpiPhone', qr: 'tabUpiQr' };
     Object.entries(modes).forEach(([key, id]) => {
       const btn = document.getElementById(id);
       if (!btn) return;
@@ -816,8 +813,8 @@
     const valueEl = document.getElementById('upiModeValue');
     const qrBox = document.getElementById('upiQrBox');
     if (valueEl) {
-      if (mode === 'phone') valueEl.textContent = merchantPhoneNumber;
-      else if (mode === 'id') valueEl.textContent = merchantUpiId;
+      if (mode === 'id') valueEl.textContent = merchantUpiId;
+      else if (mode === 'phone') valueEl.textContent = merchantPhoneNumber;
       else valueEl.textContent = `UPI ID: ${merchantUpiId}`;
     }
     if (qrBox) qrBox.style.display = mode === 'qr' ? 'block' : 'none';
@@ -928,6 +925,7 @@
   }
 
   function showCart() {
+    currentUpiMode = 'id';
     resetModalContent();
     renderCartModal();
     refreshMerchantUpiBox();
@@ -942,7 +940,10 @@
     const group = document.getElementById('upiDetailGroup');
     if (!group) return;
     group.style.display = show ? 'block' : 'none';
-    if (show) refreshMerchantUpiBox();
+    if (show) {
+      currentUpiMode = 'id';
+      refreshMerchantUpiBox();
+    }
   }
 
   function renderCartModal() {
@@ -1023,19 +1024,19 @@
             <div style="font-size:12px; color:#1b365d; font-weight:bold;">📲 UPI Payment Options (SSS GARS PVT LTD):</div>
 
             <div class="upi-mode-tabs">
-              <button type="button" id="tabUpiPhone" class="upi-mode-btn active" onclick="switchUpiMode('phone')">Phone Number</button>
-              <button type="button" id="tabUpiId" class="upi-mode-btn" onclick="switchUpiMode('id')">UPI ID</button>
+              <button type="button" id="tabUpiId" class="upi-mode-btn active" onclick="switchUpiMode('id')">UPI ID</button>
+              <button type="button" id="tabUpiPhone" class="upi-mode-btn" onclick="switchUpiMode('phone')">PhonePe Number</button>
               <button type="button" id="tabUpiQr" class="upi-mode-btn" onclick="switchUpiMode('qr')">QR Code</button>
             </div>
 
             <div class="upi-mode-panel">
               <div class="merchant-upi-row">
-                <span id="upiModeValue" style="font-size:14px; font-weight:bold; color:#000;">7799873161</span>
+                <span id="upiModeValue" style="font-size:14px; font-weight:bold; color:#000;">7799873161-2@ybl</span>
                 <button type="button" class="copy-upi-btn" onclick="copyCurrentUpiValue()">Copy</button>
               </div>
               <div id="upiQrBox" style="display:none; text-align:center; margin-top:8px;">
                 <img src="qr.jpeg" alt="UPI QR Code" style="width:160px; height:160px; object-fit:contain; border:1px solid #ddd; border-radius:6px;" onerror="this.style.display='none'; document.getElementById('qrFallbackText').style.display='block';">
-                <div id="qrFallbackText" style="display:none; font-size:12px; color:#b02a37;">QR image (qr.jpeg) ఇంకా upload కాలేదు — పైన Phone Number / UPI ID వాడండి.</div>
+                <div id="qrFallbackText" style="display:none; font-size:12px; color:#b02a37;">QR image (qr.jpeg) ఇంకా upload కాలేదు — పైన UPI ID / PhonePe Number వాడండి.</div>
               </div>
             </div>
 
@@ -1044,12 +1045,9 @@
             </a>
 
             <div class="policy-box">
-              <strong>Note:</strong> Pay చేసిన వెంటనే WhatsApp లో payment screenshot share చేయండి (లేదా కింద UTR / Transaction ID నమోదు చేయండి).
+              <strong>Note:</strong> Pay చేసిన వెంటనే WhatsApp లో payment screenshot share చేయండి.
             </div>
           </div>
-
-          <label>మీ UTR / Transaction ID (చెల్లింపు తర్వాత):</label>
-          <input type="text" id="custUpi" placeholder="ఉదా: 435612345678 (లేదా screenshot WhatsApp లో పంపండి)">
         </div>
 
         <button class="place-order-btn" onclick="submitOrder()">
@@ -1133,7 +1131,6 @@
     let phone = document.getElementById('custPhone').value.trim();
     let address = document.getElementById('custAddress').value.trim();
     let paymentMethod = document.querySelector('input[name="paymentMethod"]:checked').value;
-    let utrOrRef = document.getElementById('custUpi').value.trim();
 
     if (!name || !phone || !address) {
       alert("దయచేసి మీ పేరు, ఫోన్ నంబర్ మరియు చిరునామా నమోదు చేయండి.");
@@ -1146,8 +1143,7 @@
     message += `🏠 *చిరునామా:* ${address}\n`;
     message += `💳 *చెల్లింపు పద్ధతి:* ${paymentMethod}`;
     if (paymentMethod === "UPI") {
-      message += ` (Phone: ${merchantPhoneNumber}, UPI: ${merchantUpiId})`;
-      if (utrOrRef) message += `\n🧾 *UTR / Ref:* ${utrOrRef}`;
+      message += ` (UPI: ${merchantUpiId}, PhonePe: ${merchantPhoneNumber})`;
     }
     message += `\n\n*ఆర్డర్ చేసిన వస్తువులు:*\n`;
 
