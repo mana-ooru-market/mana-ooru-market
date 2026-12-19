@@ -766,6 +766,7 @@
   const merchantPhoneNumber = "7799873161";
   const merchantUpiId = "7799873161-2@ybl";
   const merchantName = "SSS GARS PVT LTD";
+  const priceSheetCsvUrl = "https://docs.google.com/spreadsheets/d/e/2PACX-1vR7MLY3hOXFuv-zpMNpw7fHRVfB3oXutXJcs3j32aQE0BXwM3WFEf4CnoQb8RlhNs4XV2cSU-uX0AYM/pub?output=csv";
 
   const prices = {
     "Mango Jelly": 200,
@@ -799,6 +800,53 @@
 
   function getCartTotal() {
     return cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
+  }
+
+  function applyPricesToCards() {
+    document.querySelectorAll('.products-container .card').forEach(card => {
+      const titleEl = card.querySelector('h3');
+      const priceEl = card.querySelector('p');
+      if (!titleEl || !priceEl) return;
+
+      const name = titleEl.textContent.trim();
+      const price = prices[name];
+      if (price === undefined) return;
+
+      const isBag = name.includes('Rice Bag');
+      const isDryFruit = card.getAttribute('data-category') === 'dry-fruits';
+      const suffix = isBag ? ' (25kg Bag)' : (isDryFruit ? ' (250g)' : '');
+      priceEl.textContent = `Price: ₹${price}${suffix}`;
+    });
+  }
+
+  async function syncPricesFromSheet() {
+    applyPricesToCards();
+    if (!priceSheetCsvUrl) return;
+
+    try {
+      const sep = priceSheetCsvUrl.includes('?') ? '&' : '?';
+      const res = await fetch(`${priceSheetCsvUrl}${sep}t=${Date.now()}`);
+      if (!res.ok) return;
+      const csvText = await res.text();
+      const lines = csvText.split(/\r?\n/).filter(line => line.trim() !== '');
+      if (lines.length <= 1) return;
+
+      lines.slice(1).forEach(line => {
+        const match = line.match(/^\s*"?([^",]+?)"?\s*,\s*"?([^",]+?)"?\s*$/);
+        if (!match) return;
+        const name = match[1].trim();
+        const price = Number(match[2].replace(/[₹,\s]/g, ''));
+        if (name && name.toLowerCase() !== 'name' && Number.isFinite(price) && price > 0) {
+          prices[name] = price;
+        }
+      });
+
+      cart = cart.map(item => prices[item.name] ? { ...item, price: prices[item.name] } : item);
+      applyPricesToCards();
+      updateUI();
+    } catch (err) {
+      // Sheet fetch fail అయితే fallback గా index.html లోని prices పనిచేస్తాయి
+    }
   }
 
   function switchUpiMode(mode) {
@@ -1188,6 +1236,8 @@
     cart = [];
     updateUI();
   }
+
+  syncPricesFromSheet();
 </script>
 
 </body>
