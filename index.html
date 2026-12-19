@@ -272,12 +272,42 @@
       margin-bottom: 8px;
     }
 
+    .upi-mode-tabs {
+      display: flex;
+      gap: 6px;
+      margin-top: 8px;
+    }
+
+    .upi-mode-btn {
+      flex: 1;
+      padding: 6px;
+      font-size: 12px;
+      font-weight: bold;
+      border: 1px solid #1b365d;
+      border-radius: 4px;
+      background: #fff;
+      color: #1b365d;
+      cursor: pointer;
+    }
+
+    .upi-mode-btn.active {
+      background: #1b365d;
+      color: #fff;
+    }
+
+    .upi-mode-panel {
+      margin-top: 8px;
+      background: #fff;
+      border: 1px solid #dbe7f5;
+      border-radius: 5px;
+      padding: 8px;
+    }
+
     .merchant-upi-row {
       display: flex;
       justify-content: space-between;
       align-items: center;
       gap: 8px;
-      margin-top: 4px;
     }
 
     .copy-upi-btn {
@@ -685,15 +715,34 @@
 
       <div class="input-group" id="upiDetailGroup">
         <div class="merchant-upi-card">
-          <div style="font-size:12px; color:#1b365d; font-weight:bold;">📲 మా UPI ID (SSS GARS PVT LTD):</div>
-          <div class="merchant-upi-row">
-            <span id="merchantUpiText" style="font-size:14px; font-weight:bold; color:#000;">7799873161-2@ybl</span>
-            <button type="button" class="copy-upi-btn" onclick="copyMerchantUpi()">Copy</button>
+          <div style="font-size:12px; color:#1b365d; font-weight:bold;">📲 UPI Payment Options (SSS GARS PVT LTD):</div>
+
+          <div class="upi-mode-tabs">
+            <button type="button" id="tabUpiPhone" class="upi-mode-btn active" onclick="switchUpiMode('phone')">Phone Number</button>
+            <button type="button" id="tabUpiId" class="upi-mode-btn" onclick="switchUpiMode('id')">UPI ID</button>
+            <button type="button" id="tabUpiQr" class="upi-mode-btn" onclick="switchUpiMode('qr')">QR Code</button>
           </div>
+
+          <div class="upi-mode-panel">
+            <div class="merchant-upi-row">
+              <span id="upiModeValue" style="font-size:14px; font-weight:bold; color:#000;">7799873161</span>
+              <button type="button" class="copy-upi-btn" onclick="copyCurrentUpiValue()">Copy</button>
+            </div>
+            <div id="upiQrBox" style="display:none; text-align:center; margin-top:8px;">
+              <img src="qr.jpeg" alt="UPI QR Code" style="width:160px; height:160px; object-fit:contain; border:1px solid #ddd; border-radius:6px;" onerror="this.style.display='none'; document.getElementById('qrFallbackText').style.display='block';">
+              <div id="qrFallbackText" style="display:none; font-size:12px; color:#b02a37;">QR image (qr.jpeg) ఇంకా upload కాలేదు — పైన Phone Number / UPI ID వాడండి.</div>
+            </div>
+          </div>
+
           <a id="upiPayLink" href="#" class="upi-pay-link">
             💳 GPay / PhonePe లో Pay చేయండి
           </a>
+
+          <div class="policy-box">
+            <strong>Note:</strong> Pay చేసిన వెంటనే WhatsApp లో payment screenshot share చేయండి (లేదా కింద UTR / Transaction ID నమోదు చేయండి).
+          </div>
         </div>
+
         <label>మీ UTR / Transaction ID (చెల్లింపు తర్వాత):</label>
         <input type="text" id="custUpi" placeholder="ఉదా: 435612345678 (లేదా screenshot WhatsApp లో పంపండి)">
       </div>
@@ -717,6 +766,7 @@
 
 <script>
   const myPhoneNumber = "918688347212";
+  const merchantPhoneNumber = "7799873161";
   const merchantUpiId = "7799873161-2@ybl";
   const merchantName = "SSS GARS PVT LTD";
 
@@ -748,15 +798,42 @@
   
   let cart = [];
   let currentCategory = 'all';
+  let currentUpiMode = 'phone';
 
   function getCartTotal() {
     return cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
   }
 
+  function switchUpiMode(mode) {
+    currentUpiMode = mode;
+    const modes = { phone: 'tabUpiPhone', id: 'tabUpiId', qr: 'tabUpiQr' };
+    Object.entries(modes).forEach(([key, id]) => {
+      const btn = document.getElementById(id);
+      if (!btn) return;
+      btn.classList.toggle('active', key === mode);
+    });
+
+    const valueEl = document.getElementById('upiModeValue');
+    const qrBox = document.getElementById('upiQrBox');
+    if (valueEl) {
+      if (mode === 'phone') valueEl.textContent = merchantPhoneNumber;
+      else if (mode === 'id') valueEl.textContent = merchantUpiId;
+      else valueEl.textContent = `UPI ID: ${merchantUpiId}`;
+    }
+    if (qrBox) qrBox.style.display = mode === 'qr' ? 'block' : 'none';
+  }
+
+  function copyCurrentUpiValue() {
+    const textToCopy = currentUpiMode === 'phone' ? merchantPhoneNumber : merchantUpiId;
+    if (navigator.clipboard) {
+      navigator.clipboard.writeText(textToCopy).catch(() => {});
+    }
+    alert(`Copy అయింది: ${textToCopy}`);
+  }
+
   function refreshMerchantUpiBox() {
-    const upiTextEl = document.getElementById('merchantUpiText');
+    switchUpiMode(currentUpiMode);
     const payLinkEl = document.getElementById('upiPayLink');
-    if (upiTextEl) upiTextEl.textContent = merchantUpiId;
 
     if (payLinkEl) {
       const amount = getCartTotal();
@@ -770,13 +847,6 @@
         payLinkEl.classList.add('disabled');
       }
     }
-  }
-
-  function copyMerchantUpi() {
-    if (navigator.clipboard) {
-      navigator.clipboard.writeText(merchantUpiId).catch(() => {});
-    }
-    alert(`UPI ID copy అయింది: ${merchantUpiId}`);
   }
 
   function selectCategory(category, tabElement) {
@@ -950,15 +1020,34 @@
 
         <div class="input-group" id="upiDetailGroup">
           <div class="merchant-upi-card">
-            <div style="font-size:12px; color:#1b365d; font-weight:bold;">📲 మా UPI ID (SSS GARS PVT LTD):</div>
-            <div class="merchant-upi-row">
-              <span id="merchantUpiText" style="font-size:14px; font-weight:bold; color:#000;">7799873161-2@ybl</span>
-              <button type="button" class="copy-upi-btn" onclick="copyMerchantUpi()">Copy</button>
+            <div style="font-size:12px; color:#1b365d; font-weight:bold;">📲 UPI Payment Options (SSS GARS PVT LTD):</div>
+
+            <div class="upi-mode-tabs">
+              <button type="button" id="tabUpiPhone" class="upi-mode-btn active" onclick="switchUpiMode('phone')">Phone Number</button>
+              <button type="button" id="tabUpiId" class="upi-mode-btn" onclick="switchUpiMode('id')">UPI ID</button>
+              <button type="button" id="tabUpiQr" class="upi-mode-btn" onclick="switchUpiMode('qr')">QR Code</button>
             </div>
+
+            <div class="upi-mode-panel">
+              <div class="merchant-upi-row">
+                <span id="upiModeValue" style="font-size:14px; font-weight:bold; color:#000;">7799873161</span>
+                <button type="button" class="copy-upi-btn" onclick="copyCurrentUpiValue()">Copy</button>
+              </div>
+              <div id="upiQrBox" style="display:none; text-align:center; margin-top:8px;">
+                <img src="qr.jpeg" alt="UPI QR Code" style="width:160px; height:160px; object-fit:contain; border:1px solid #ddd; border-radius:6px;" onerror="this.style.display='none'; document.getElementById('qrFallbackText').style.display='block';">
+                <div id="qrFallbackText" style="display:none; font-size:12px; color:#b02a37;">QR image (qr.jpeg) ఇంకా upload కాలేదు — పైన Phone Number / UPI ID వాడండి.</div>
+              </div>
+            </div>
+
             <a id="upiPayLink" href="#" class="upi-pay-link">
               💳 GPay / PhonePe లో Pay చేయండి
             </a>
+
+            <div class="policy-box">
+              <strong>Note:</strong> Pay చేసిన వెంటనే WhatsApp లో payment screenshot share చేయండి (లేదా కింద UTR / Transaction ID నమోదు చేయండి).
+            </div>
           </div>
+
           <label>మీ UTR / Transaction ID (చెల్లింపు తర్వాత):</label>
           <input type="text" id="custUpi" placeholder="ఉదా: 435612345678 (లేదా screenshot WhatsApp లో పంపండి)">
         </div>
@@ -1057,7 +1146,7 @@
     message += `🏠 *చిరునామా:* ${address}\n`;
     message += `💳 *చెల్లింపు పద్ధతి:* ${paymentMethod}`;
     if (paymentMethod === "UPI") {
-      message += ` (Merchant: ${merchantUpiId})`;
+      message += ` (Phone: ${merchantPhoneNumber}, UPI: ${merchantUpiId})`;
       if (utrOrRef) message += `\n🧾 *UTR / Ref:* ${utrOrRef}`;
     }
     message += `\n\n*ఆర్డర్ చేసిన వస్తువులు:*\n`;
@@ -1069,7 +1158,11 @@
       message += `${index + 1}. ${item.name} - ${item.qty} Qty (₹${total})\n`;
     });
 
-    message += `\n💰 *మొత్తం బిల్లు:* ₹${grandTotal}\n\nదయచేసి ఈ ఆర్డర్ కన్ఫర్మ్ చేయగలరు.`;
+    message += `\n💰 *మొత్తం బిల్లు:* ₹${grandTotal}\n`;
+    if (paymentMethod === "UPI") {
+      message += `📸 *గమనిక:* Pay చేసిన వెంటనే WhatsApp లో payment screenshot share చేయండి.\n`;
+    }
+    message += `\nదయచేసి ఈ ఆర్డర్ కన్ఫర్మ్ చేయగలరు.`;
 
     let orderRecord = {
       date: new Date().toLocaleString('te-IN', { dateStyle: 'medium', timeStyle: 'short' }),
@@ -1086,7 +1179,7 @@
       <div style="text-align: center; padding: 20px 5px;">
         <div style="font-size: 50px;">🎉</div>
         <h3 style="color: #28a745; margin-bottom: 8px; margin-top: 5px;">ధన్యవాదాలు!</h3>
-        <p style="color: #555; font-size: 14px; margin-bottom: 20px;">వాట్సాప్‌‌లో మెసేజ్ సెండ్ (Send) బటన్ క్లిక్ చేయండి. మీ ఆర్డర్ పూర్తి అవుతుంది.</p>
+        <p style="color: #555; font-size: 14px; margin-bottom: 20px;">వాట్సాప్‌‌లో మెసేజ్ సెండ్ (Send) బటన్ క్లిక్ చేయండి${paymentMethod === "UPI" ? " మరియు payment screenshot share చేయండి" : ""}. మీ ఆర్డర్ పూర్తి అవుతుంది.</p>
         
         <div style="background: #f8f9fa; padding: 10px; border-radius: 6px; text-align: center; font-size: 12px; color: #555; border: 1px solid #eee;">
           💡 <em>మీ ఆర్డర్ వివరాలు పైన ఉన్న <strong>"📜 Order History"</strong> లో భద్రపరచబడ్డాయి.</em>
