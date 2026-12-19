@@ -96,10 +96,10 @@
       overflow-x: auto;
       white-space: nowrap;
       margin-top: 10px;
-      scrollbar-width: none; /* Firefox */
+      scrollbar-width: none;
     }
     .category-tabs-container::-webkit-scrollbar {
-      display: none; /* Chrome, Safari, Opera */
+      display: none;
     }
 
     .category-tab {
@@ -165,7 +165,6 @@
     .card h3 { font-size: 15px; margin: 8px 0 4px 0; }
     .card p { font-size: 14px; margin: 0 0 8px 0; color: #333; font-weight: bold; }
 
-    /* ADD Button & Quantity Toggle Controls */
     .btn-add { 
       background: #fff; 
       color: #2e7d32; 
@@ -209,7 +208,6 @@
       justify-content: center;
     }
 
-    /* Floating View Cart Bar at Bottom */
     .floating-cart-bar {
       position: fixed;
       bottom: 12px;
@@ -252,7 +250,6 @@
       gap: 5px;
     }
 
-    /* Modal Styles */
     .modal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); justify-content: center; align-items: center; z-index: 1000; }
     .modal-content { background: white; padding: 20px; border-radius: 8px; width: 90%; max-width: 450px; max-height: 90vh; overflow-y: auto; position: relative; }
     .cart-item { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; border-bottom: 1px solid #eee; padding-bottom: 8px; }
@@ -266,6 +263,50 @@
     
     .payment-options { display: flex; gap: 10px; margin-bottom: 10px; }
     .payment-option { flex: 1; border: 1px solid #ccc; padding: 10px; border-radius: 6px; text-align: center; cursor: pointer; font-size: 13px; }
+
+    .merchant-upi-card {
+      background: #f0f6ff;
+      border: 1px solid #b6d4fe;
+      padding: 10px;
+      border-radius: 6px;
+      margin-bottom: 8px;
+    }
+
+    .merchant-upi-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-top: 4px;
+    }
+
+    .copy-upi-btn {
+      background: #1b365d;
+      color: #fff;
+      border: none;
+      padding: 5px 10px;
+      border-radius: 4px;
+      font-size: 12px;
+      cursor: pointer;
+    }
+
+    .upi-pay-link {
+      display: block;
+      margin-top: 8px;
+      background: #1a73e8;
+      color: #fff;
+      text-align: center;
+      padding: 8px;
+      border-radius: 5px;
+      text-decoration: none;
+      font-weight: bold;
+      font-size: 13px;
+    }
+
+    .upi-pay-link.disabled {
+      background: #9aa7b8;
+      pointer-events: none;
+    }
 
     .place-order-btn { 
       background: #25d366; 
@@ -285,7 +326,6 @@
     }
     .close-btn { background: #777; color: white; border: none; padding: 8px 15px; border-radius: 5px; cursor: pointer; width: 100%; margin-top: 8px; }
 
-    /* History Card Styles */
     .history-card {
       border: 1px solid #e0e0e0;
       border-radius: 8px;
@@ -358,12 +398,10 @@
   </button>
 </header>
 
-<!-- Search Field -->
 <div class="search-container">
   <input type="text" id="searchInput" class="search-input" placeholder="🔍 Search Products..." onkeyup="filterProducts()">
 </div>
 
-<!-- Category Tabs -->
 <div class="category-tabs-container">
   <div class="category-tab active" onclick="selectCategory('all', this)">
     <span class="category-icon">🛍️</span>
@@ -386,9 +424,7 @@
 <h3 style="text-align:center; margin-top:15px; margin-bottom: 5px;" id="categoryHeading">Our Products</h3>
 
 <div class="products-container">
-  
   <!-- HOME MADE CATEGORY -->
-  <!-- 1. Mango Jelly -->
   <div class="card" data-category="home-made">
     <img src="1.jpg.jpeg" alt="Mango Jelly">
     <h3>Mango Jelly</h3>
@@ -398,7 +434,6 @@
     </div>
   </div>
 
-  <!-- 2. Mango Pickle -->
   <div class="card" data-category="home-made">
     <img src="2.jpg.jpeg" alt="Mango Pickle">
     <h3>Mango Pickle</h3>
@@ -408,7 +443,6 @@
     </div>
   </div>
 
-  <!-- 3. Fresh Mangoes -->
   <div class="card" data-category="home-made">
     <img src="3.jpg.jpeg" alt="Fresh Mangoes">
     <h3>Fresh Mangoes</h3>
@@ -418,7 +452,6 @@
     </div>
   </div>
 
-  <!-- 4. Homemade Halwa -->
   <div class="card" data-category="home-made">
     <img src="4.jpg.jpeg" alt="Homemade Halwa">
     <h3>Homemade Halwa</h3>
@@ -428,7 +461,6 @@
     </div>
   </div>
 
-  <!-- 5. Pure Turmeric -->
   <div class="card" data-category="home-made">
     <img src="5.jpg.jpeg" alt="Pure Turmeric">
     <h3>Pure Turmeric</h3>
@@ -439,7 +471,6 @@
   </div>
 
   <!-- KITCHEN NEEDS CATEGORY -->
-  <!-- 6. Chana Dal -->
   <div class="card" data-category="kitchen-needs">
     <img src="6.jpeg" alt="Chana Dal">
     <h3>Chana Dal</h3>
@@ -449,7 +480,6 @@
     </div>
   </div>
 
-  <!-- 7. Moong Dal -->
   <div class="card" data-category="kitchen-needs">
     <img src="7.jpeg" alt="Moong Dal">
     <h3>Moong Dal</h3>
@@ -459,7 +489,6 @@
     </div>
   </div>
 
-  <!-- 8. Peanuts -->
   <div class="card" data-category="kitchen-needs">
     <img src="8.jpeg" alt="Peanuts">
     <h3>Peanuts</h3>
@@ -469,7 +498,6 @@
     </div>
   </div>
 
-  <!-- 9. Sugar -->
   <div class="card" data-category="kitchen-needs">
     <img src="9.jpeg" alt="Sugar">
     <h3>Sugar</h3>
@@ -479,7 +507,6 @@
     </div>
   </div>
 
-  <!-- 20. Sona Masoori Rice Bag -->
   <div class="card" data-category="kitchen-needs">
     <img src="sona-masoori-rice.jpeg" alt="Sona Masoori Rice Bag">
     <h3>Sona Masoori Rice Bag</h3>
@@ -489,7 +516,6 @@
     </div>
   </div>
 
-  <!-- 21. Basmati Rice Bag -->
   <div class="card" data-category="kitchen-needs">
     <img src="basmati-rice.jpeg" alt="Basmati Rice Bag">
     <h3>Basmati Rice Bag</h3>
@@ -499,7 +525,6 @@
     </div>
   </div>
 
-  <!-- 22. Brown Rice Bag -->
   <div class="card" data-category="kitchen-needs">
     <img src="brown-rice.jpeg" alt="Brown Rice Bag">
     <h3>Brown Rice Bag</h3>
@@ -509,7 +534,6 @@
     </div>
   </div>
 
-  <!-- 23. Raw Rice Bag -->
   <div class="card" data-category="kitchen-needs">
     <img src="raw-rice.jpeg" alt="Raw Rice Bag">
     <h3>Raw Rice Bag</h3>
@@ -520,7 +544,6 @@
   </div>
 
   <!-- DRY FRUITS CATEGORY -->
-  <!-- 10. Black Raisins -->
   <div class="card" data-category="dry-fruits">
     <img src="black-raisins.jpeg" alt="Black Raisins">
     <h3>Black Raisins</h3>
@@ -530,7 +553,6 @@
     </div>
   </div>
 
-  <!-- 11. Walnuts -->
   <div class="card" data-category="dry-fruits">
     <img src="walnuts.jpeg" alt="Walnuts">
     <h3>Walnuts</h3>
@@ -540,7 +562,6 @@
     </div>
   </div>
 
-  <!-- 12. Golden Raisins -->
   <div class="card" data-category="dry-fruits">
     <img src="golden-raisins.jpeg" alt="Golden Raisins">
     <h3>Golden Raisins</h3>
@@ -550,7 +571,6 @@
     </div>
   </div>
 
-  <!-- 13. Pistachios -->
   <div class="card" data-category="dry-fruits">
     <img src="pistachios.jpeg" alt="Pistachios">
     <h3>Pistachios</h3>
@@ -560,7 +580,6 @@
     </div>
   </div>
 
-  <!-- 14. Cashew Nuts -->
   <div class="card" data-category="dry-fruits">
     <img src="cashew-nuts.jpeg" alt="Cashew Nuts">
     <h3>Cashew Nuts</h3>
@@ -570,7 +589,6 @@
     </div>
   </div>
 
-  <!-- 15. Almonds -->
   <div class="card" data-category="dry-fruits">
     <img src="almonds.jpeg" alt="Almonds">
     <h3>Almonds</h3>
@@ -580,7 +598,6 @@
     </div>
   </div>
 
-  <!-- 16. Dried Kiwi -->
   <div class="card" data-category="dry-fruits">
     <img src="dried-kiwi.jpeg" alt="Dried Kiwi">
     <h3>Dried Kiwi</h3>
@@ -590,7 +607,6 @@
     </div>
   </div>
 
-  <!-- 17. Prunes -->
   <div class="card" data-category="dry-fruits">
     <img src="prunes.jpeg" alt="Prunes">
     <h3>Prunes</h3>
@@ -600,7 +616,6 @@
     </div>
   </div>
 
-  <!-- 18. Apricots -->
   <div class="card" data-category="dry-fruits">
     <img src="apricots.jpeg" alt="Apricots">
     <h3>Apricots</h3>
@@ -610,7 +625,6 @@
     </div>
   </div>
 
-  <!-- 19. Figs -->
   <div class="card" data-category="dry-fruits">
     <img src="figs.jpeg" alt="Figs">
     <h3>Figs</h3>
@@ -621,7 +635,6 @@
   </div>
 </div>
 
-<!-- Bottom Floating View Cart Bar -->
 <div id="floatingCartBar" class="floating-cart-bar" onclick="showCart()">
   <div class="floating-cart-info">
     <span class="floating-cart-items" id="floatCartItems">0 ITEMS</span>
@@ -632,7 +645,6 @@
   </div>
 </div>
 
-<!-- Cart Pop-up Modal -->
 <div id="cartModal" class="modal">
   <div class="modal-content" id="modalContent">
     <h3>🛒 మీ కార్ట్ (Your Cart)</h3>
@@ -672,8 +684,18 @@
       </div>
 
       <div class="input-group" id="upiDetailGroup">
-        <label>మీ UPI ID / Google Pay / PhonePe నంబర్:</label>
-        <input type="text" id="custUpi" placeholder="ఉదా: example@upi లేదా 9876543210">
+        <div class="merchant-upi-card">
+          <div style="font-size:12px; color:#1b365d; font-weight:bold;">📲 మా UPI ID (SSS GARS PVT LTD):</div>
+          <div class="merchant-upi-row">
+            <span id="merchantUpiText" style="font-size:14px; font-weight:bold; color:#000;">7799873161-2@ybl</span>
+            <button type="button" class="copy-upi-btn" onclick="copyMerchantUpi()">Copy</button>
+          </div>
+          <a id="upiPayLink" href="#" class="upi-pay-link">
+            💳 GPay / PhonePe లో Pay చేయండి
+          </a>
+        </div>
+        <label>మీ UTR / Transaction ID (చెల్లింపు తర్వాత):</label>
+        <input type="text" id="custUpi" placeholder="ఉదా: 435612345678 (లేదా screenshot WhatsApp లో పంపండి)">
       </div>
 
       <button class="place-order-btn" onclick="submitOrder()">
@@ -685,7 +707,6 @@
   </div>
 </div>
 
-<!-- Order History Pop-up Modal -->
 <div id="historyModal" class="modal">
   <div class="modal-content">
     <h3>📜 మీ పాత ఆర్డర్‌లు (Order History)</h3>
@@ -695,7 +716,9 @@
 </div>
 
 <script>
-  const myPhoneNumber = "918688347212"; 
+  const myPhoneNumber = "918688347212";
+  const merchantUpiId = "7799873161-2@ybl";
+  const merchantName = "SSS GARS PVT LTD";
 
   const prices = {
     "Mango Jelly": 200,
@@ -726,13 +749,40 @@
   let cart = [];
   let currentCategory = 'all';
 
+  function getCartTotal() {
+    return cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
+  }
+
+  function refreshMerchantUpiBox() {
+    const upiTextEl = document.getElementById('merchantUpiText');
+    const payLinkEl = document.getElementById('upiPayLink');
+    if (upiTextEl) upiTextEl.textContent = merchantUpiId;
+
+    if (payLinkEl) {
+      const amount = getCartTotal();
+      if (amount > 0) {
+        payLinkEl.href = `upi://pay?pa=${encodeURIComponent(merchantUpiId)}&pn=${encodeURIComponent(merchantName)}&am=${amount}&cu=INR`;
+        payLinkEl.textContent = `💳 GPay / PhonePe లో ₹${amount} Pay చేయండి`;
+        payLinkEl.classList.remove('disabled');
+      } else {
+        payLinkEl.href = '#';
+        payLinkEl.textContent = '💳 ముందు కార్ట్‌లో ఐటమ్స్ కలపండి';
+        payLinkEl.classList.add('disabled');
+      }
+    }
+  }
+
+  function copyMerchantUpi() {
+    if (navigator.clipboard) {
+      navigator.clipboard.writeText(merchantUpiId).catch(() => {});
+    }
+    alert(`UPI ID copy అయింది: ${merchantUpiId}`);
+  }
+
   function selectCategory(category, tabElement) {
     currentCategory = category;
-    
-    // Active class toggle
     document.querySelectorAll('.category-tab').forEach(tab => tab.classList.remove('active'));
     tabElement.classList.add('active');
-
     filterProducts();
   }
 
@@ -743,15 +793,9 @@
     cards.forEach(card => {
       let title = card.querySelector('h3').textContent.toLowerCase();
       let category = card.getAttribute('data-category');
-
       let matchesSearch = title.includes(input);
       let matchesCategory = (currentCategory === 'all' || category === currentCategory);
-
-      if (matchesSearch && matchesCategory) {
-        card.style.display = "flex";
-      } else {
-        card.style.display = "none";
-      }
+      card.style.display = (matchesSearch && matchesCategory) ? "flex" : "none";
     });
   }
 
@@ -798,7 +842,7 @@
     });
 
     let totalItems = cart.reduce((sum, item) => sum + item.qty, 0);
-    let totalPrice = cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
+    let totalPrice = getCartTotal();
     let floatingBar = document.getElementById('floatingCartBar');
 
     if (totalItems > 0) {
@@ -810,11 +854,13 @@
     }
 
     renderCartModal();
+    refreshMerchantUpiBox();
   }
 
   function showCart() {
     resetModalContent();
     renderCartModal();
+    refreshMerchantUpiBox();
     document.getElementById('cartModal').style.display = 'flex';
   }
 
@@ -823,7 +869,10 @@
   }
 
   function toggleUpiDetails(show) {
-    document.getElementById('upiDetailGroup').style.display = show ? 'block' : 'none';
+    const group = document.getElementById('upiDetailGroup');
+    if (!group) return;
+    group.style.display = show ? 'block' : 'none';
+    if (show) refreshMerchantUpiBox();
   }
 
   function renderCartModal() {
@@ -900,8 +949,18 @@
         </div>
 
         <div class="input-group" id="upiDetailGroup">
-          <label>మీ UPI ID / Google Pay / PhonePe నంబర్:</label>
-          <input type="text" id="custUpi" placeholder="ఉదా: example@upi లేదా 9876543210">
+          <div class="merchant-upi-card">
+            <div style="font-size:12px; color:#1b365d; font-weight:bold;">📲 మా UPI ID (SSS GARS PVT LTD):</div>
+            <div class="merchant-upi-row">
+              <span id="merchantUpiText" style="font-size:14px; font-weight:bold; color:#000;">7799873161-2@ybl</span>
+              <button type="button" class="copy-upi-btn" onclick="copyMerchantUpi()">Copy</button>
+            </div>
+            <a id="upiPayLink" href="#" class="upi-pay-link">
+              💳 GPay / PhonePe లో Pay చేయండి
+            </a>
+          </div>
+          <label>మీ UTR / Transaction ID (చెల్లింపు తర్వాత):</label>
+          <input type="text" id="custUpi" placeholder="ఉదా: 435612345678 (లేదా screenshot WhatsApp లో పంపండి)">
         </div>
 
         <button class="place-order-btn" onclick="submitOrder()">
@@ -985,15 +1044,10 @@
     let phone = document.getElementById('custPhone').value.trim();
     let address = document.getElementById('custAddress').value.trim();
     let paymentMethod = document.querySelector('input[name="paymentMethod"]:checked').value;
-    let upiId = document.getElementById('custUpi').value.trim();
+    let utrOrRef = document.getElementById('custUpi').value.trim();
 
     if (!name || !phone || !address) {
       alert("దయచేసి మీ పేరు, ఫోన్ నంబర్ మరియు చిరునామా నమోదు చేయండి.");
-      return;
-    }
-
-    if (paymentMethod === "UPI" && !upiId) {
-      alert("దయచేసి మీ UPI ID లేదా PhonePe/GPay నంబర్ తెలియజేయండి.");
       return;
     }
 
@@ -1002,8 +1056,9 @@
     message += `📞 *ఫోన్ నంబర్:* ${phone}\n`;
     message += `🏠 *చిరునామా:* ${address}\n`;
     message += `💳 *చెల్లింపు పద్ధతి:* ${paymentMethod}`;
-    if(paymentMethod === "UPI") {
-      message += ` (${upiId})`;
+    if (paymentMethod === "UPI") {
+      message += ` (Merchant: ${merchantUpiId})`;
+      if (utrOrRef) message += `\n🧾 *UTR / Ref:* ${utrOrRef}`;
     }
     message += `\n\n*ఆర్డర్ చేసిన వస్తువులు:*\n`;
 
