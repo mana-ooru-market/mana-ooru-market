@@ -449,6 +449,10 @@
     <span class="category-icon">🍎</span>
     <span>Fruits</span>
   </div>
+  <div class="category-tab" onclick="selectCategory('pickles', this)">
+    <span class="category-icon">🫙</span>
+    <span>Pickles</span>
+  </div>
 </div>
 
 <h3 style="text-align:center; margin-top:15px; margin-bottom: 5px;" id="categoryHeading">Our Products</h3>
@@ -753,6 +757,79 @@
       <button class="btn-add" onclick="addToCart('Watermelon')">ADD</button>
     </div>
   </div>
+
+  <!-- PICKLES CATEGORY -->
+  <div class="card" data-category="pickles">
+    <img src="chicken-pickle.jpeg" alt="Chicken Pickle">
+    <h3>Chicken Pickle</h3>
+    <p>Price: ₹320 (250g)</p>
+    <div id="btn-container-Chicken Pickle">
+      <button class="btn-add" onclick="addToCart('Chicken Pickle')">ADD</button>
+    </div>
+  </div>
+
+  <div class="card" data-category="pickles">
+    <img src="gongura-chicken-pickle.jpeg" alt="Gongura Chicken Pickle">
+    <h3>Gongura Chicken Pickle</h3>
+    <p>Price: ₹350 (250g)</p>
+    <div id="btn-container-Gongura Chicken Pickle">
+      <button class="btn-add" onclick="addToCart('Gongura Chicken Pickle')">ADD</button>
+    </div>
+  </div>
+
+  <div class="card" data-category="pickles">
+    <img src="noti-kodi-pickle.jpeg" alt="Noti Kodi Pickle">
+    <h3>Noti Kodi Pickle</h3>
+    <p>Price: ₹380 (250g)</p>
+    <div id="btn-container-Noti Kodi Pickle">
+      <button class="btn-add" onclick="addToCart('Noti Kodi Pickle')">ADD</button>
+    </div>
+  </div>
+
+  <div class="card" data-category="pickles">
+    <img src="mutton-pickle.jpeg" alt="Mutton Pickle">
+    <h3>Mutton Pickle</h3>
+    <p>Price: ₹550 (250g)</p>
+    <div id="btn-container-Mutton Pickle">
+      <button class="btn-add" onclick="addToCart('Mutton Pickle')">ADD</button>
+    </div>
+  </div>
+
+  <div class="card" data-category="pickles">
+    <img src="gongura-mutton-pickle.jpeg" alt="Gongura Mutton Pickle">
+    <h3>Gongura Mutton Pickle</h3>
+    <p>Price: ₹580 (250g)</p>
+    <div id="btn-container-Gongura Mutton Pickle">
+      <button class="btn-add" onclick="addToCart('Gongura Mutton Pickle')">ADD</button>
+    </div>
+  </div>
+
+  <div class="card" data-category="pickles">
+    <img src="prawn-pickle.jpeg" alt="Prawn Pickle">
+    <h3>Prawn Pickle</h3>
+    <p>Price: ₹450 (250g)</p>
+    <div id="btn-container-Prawn Pickle">
+      <button class="btn-add" onclick="addToCart('Prawn Pickle')">ADD</button>
+    </div>
+  </div>
+
+  <div class="card" data-category="pickles">
+    <img src="gongura-prawn-pickle.jpeg" alt="Gongura Prawn Pickle">
+    <h3>Gongura Prawn Pickle</h3>
+    <p>Price: ₹480 (250g)</p>
+    <div id="btn-container-Gongura Prawn Pickle">
+      <button class="btn-add" onclick="addToCart('Gongura Prawn Pickle')">ADD</button>
+    </div>
+  </div>
+
+  <div class="card" data-category="pickles">
+    <img src="crab-pickle.jpeg" alt="Crab Pickle">
+    <h3>Crab Pickle</h3>
+    <p>Price: ₹520 (250g)</p>
+    <div id="btn-container-Crab Pickle">
+      <button class="btn-add" onclick="addToCart('Crab Pickle')">ADD</button>
+    </div>
+  </div>
 </div>
 
 <div id="floatingCartBar" class="floating-cart-bar" onclick="showCart()">
@@ -891,7 +968,15 @@
     "Orange": 100,
     "Guava": 80,
     "Papaya": 50,
-    "Watermelon": 30
+    "Watermelon": 30,
+    "Chicken Pickle": 320,
+    "Gongura Chicken Pickle": 350,
+    "Noti Kodi Pickle": 380,
+    "Mutton Pickle": 550,
+    "Gongura Mutton Pickle": 580,
+    "Prawn Pickle": 450,
+    "Gongura Prawn Pickle": 480,
+    "Crab Pickle": 520
   };
   
   let cart = [];
@@ -915,11 +1000,12 @@
       const category = card.getAttribute('data-category');
       const isBag = name.includes('Rice Bag');
       const isDryFruit = category === 'dry-fruits';
+      const isPickle = category === 'pickles';
       const isFruit = category === 'fruits';
 
       let suffix = '';
       if (isBag) suffix = ' (25kg Bag)';
-      else if (isDryFruit || name === 'Strawberry') suffix = ' (250g)';
+      else if (isDryFruit || isPickle || name === 'Strawberry') suffix = ' (250g)';
       else if (isFruit) suffix = ' (1kg)';
 
       priceEl.textContent = `Price: ₹${price}${suffix}`;
