@@ -437,10 +437,6 @@
     <span class="category-icon">🛍️</span>
     <span>All</span>
   </div>
-  <div class="category-tab" onclick="selectCategory('home-made', this)">
-    <span class="category-icon">🏡</span>
-    <span>Home Made</span>
-  </div>
   <div class="category-tab" onclick="selectCategory('kitchen-needs', this)">
     <span class="category-icon">🍳</span>
     <span>Kitchen Needs</span>
@@ -458,43 +454,6 @@
 <h3 style="text-align:center; margin-top:15px; margin-bottom: 5px;" id="categoryHeading">Our Products</h3>
 
 <div class="products-container">
-  <!-- HOME MADE CATEGORY -->
-  <div class="card" data-category="home-made">
-    <img src="1.jpg.jpeg" alt="Mango Jelly">
-    <h3>Mango Jelly</h3>
-    <p>Price: ₹200</p>
-    <div id="btn-container-Mango Jelly">
-      <button class="btn-add" onclick="addToCart('Mango Jelly')">ADD</button>
-    </div>
-  </div>
-
-  <div class="card" data-category="home-made">
-    <img src="2.jpg.jpeg" alt="Mango Pickle">
-    <h3>Mango Pickle</h3>
-    <p>Price: ₹180</p>
-    <div id="btn-container-Mango Pickle">
-      <button class="btn-add" onclick="addToCart('Mango Pickle')">ADD</button>
-    </div>
-  </div>
-
-  <div class="card" data-category="home-made">
-    <img src="4.jpg.jpeg" alt="Homemade Halwa">
-    <h3>Homemade Halwa</h3>
-    <p>Price: ₹220</p>
-    <div id="btn-container-Homemade Halwa">
-      <button class="btn-add" onclick="addToCart('Homemade Halwa')">ADD</button>
-    </div>
-  </div>
-
-  <div class="card" data-category="home-made">
-    <img src="5.jpg.jpeg" alt="Pure Turmeric">
-    <h3>Pure Turmeric</h3>
-    <p>Price: ₹150</p>
-    <div id="btn-container-Pure Turmeric">
-      <button class="btn-add" onclick="addToCart('Pure Turmeric')">ADD</button>
-    </div>
-  </div>
-
   <!-- KITCHEN NEEDS CATEGORY -->
   <div class="card" data-category="kitchen-needs">
     <img src="6.jpeg" alt="Chana Dal">
@@ -900,10 +859,6 @@
   const priceSheetCsvUrl = "https://docs.google.com/spreadsheets/d/e/2PACX-1vR7MLY3hOXFuv-zpMNpw7fHRVfB3oXutXJcs3j32aQE0BXwM3WFEf4CnoQb8RlhNs4XV2cSU-uX0AYM/pub?output=csv";
 
   const prices = {
-    "Mango Jelly": 200,
-    "Mango Pickle": 180,
-    "Homemade Halwa": 220,
-    "Pure Turmeric": 150,
     "Chana Dal": 90,
     "Moong Dal": 110,
     "Peanuts": 120,
