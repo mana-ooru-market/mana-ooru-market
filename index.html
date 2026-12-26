@@ -4,8 +4,11 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>మన ఊరి మార్కెట్ - SSS GARS PVT LTD</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Pacifico&display=swap" rel="stylesheet">
   <style>
-    body { font-family: Arial, sans-serif; margin: 0; padding: 0 0 80px 0; background: #f9f9f9; }
+    body { font-family: Arial, sans-serif; margin: 0; padding: 0 0 115px 0; background: #f9f9f9; }
     
     header { 
       background: #1b365d; 
@@ -206,6 +209,42 @@
       display: flex;
       align-items: center;
       justify-content: center;
+    }
+
+    /* Site Footer */
+    .site-footer {
+      max-width: 1000px;
+      margin: 24px auto 0 auto;
+      padding: 12px 18px;
+      display: flex;
+      justify-content: flex-end;
+      align-items: center;
+    }
+
+    .creator-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 13px;
+      color: #555;
+      background: #fff;
+      border: 1px solid #e2e8f0;
+      padding: 6px 14px;
+      border-radius: 999px;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
+    }
+
+    .creator-name {
+      font-family: 'Pacifico', cursive;
+      font-size: 16px;
+      color: #1b365d;
+      letter-spacing: 0.4px;
+    }
+
+    .creator-heart {
+      color: #e11d48;
+      font-size: 16px;
+      line-height: 1;
     }
 
     .floating-cart-bar {
@@ -840,6 +879,14 @@
     </div>
   </div>
 </div>
+
+<footer class="site-footer">
+  <div class="creator-badge">
+    <span>Made with</span>
+    <span class="creator-heart" aria-label="heart">♥</span>
+    <span class="creator-name">Arjun</span>
+  </div>
+</footer>
 
 <div id="floatingCartBar" class="floating-cart-bar" onclick="showCart()">
   <div class="floating-cart-info">
