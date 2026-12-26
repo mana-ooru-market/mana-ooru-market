@@ -449,6 +449,10 @@
     <span class="category-icon">🥜</span>
     <span>Dry Fruits</span>
   </div>
+  <div class="category-tab" onclick="selectCategory('fruits', this)">
+    <span class="category-icon">🍎</span>
+    <span>Fruits</span>
+  </div>
 </div>
 
 <h3 style="text-align:center; margin-top:15px; margin-bottom: 5px;" id="categoryHeading">Our Products</h3>
@@ -663,6 +667,88 @@
       <button class="btn-add" onclick="addToCart('Figs')">ADD</button>
     </div>
   </div>
+
+  <!-- FRUITS CATEGORY -->
+  <div class="card" data-category="fruits">
+    <img src="green-grapes.jpeg" alt="Green Grapes">
+    <h3>Green Grapes</h3>
+    <p>Price: ₹90 (1kg)</p>
+    <div id="btn-container-Green Grapes">
+      <button class="btn-add" onclick="addToCart('Green Grapes')">ADD</button>
+    </div>
+  </div>
+
+  <div class="card" data-category="fruits">
+    <img src="banana.jpeg" alt="Banana">
+    <h3>Banana</h3>
+    <p>Price: ₹60 (1kg)</p>
+    <div id="btn-container-Banana">
+      <button class="btn-add" onclick="addToCart('Banana')">ADD</button>
+    </div>
+  </div>
+
+  <div class="card" data-category="fruits">
+    <img src="mango.jpeg" alt="Mango">
+    <h3>Mango</h3>
+    <p>Price: ₹150 (1kg)</p>
+    <div id="btn-container-Mango">
+      <button class="btn-add" onclick="addToCart('Mango')">ADD</button>
+    </div>
+  </div>
+
+  <div class="card" data-category="fruits">
+    <img src="pineapple.jpeg" alt="Pineapple">
+    <h3>Pineapple</h3>
+    <p>Price: ₹60 (1kg)</p>
+    <div id="btn-container-Pineapple">
+      <button class="btn-add" onclick="addToCart('Pineapple')">ADD</button>
+    </div>
+  </div>
+
+  <div class="card" data-category="fruits">
+    <img src="sapota.jpeg" alt="Sapota">
+    <h3>Sapota</h3>
+    <p>Price: ₹60 (1kg)</p>
+    <div id="btn-container-Sapota">
+      <button class="btn-add" onclick="addToCart('Sapota')">ADD</button>
+    </div>
+  </div>
+
+  <div class="card" data-category="fruits">
+    <img src="custard-apple.jpeg" alt="Custard Apple">
+    <h3>Custard Apple</h3>
+    <p>Price: ₹110 (1kg)</p>
+    <div id="btn-container-Custard Apple">
+      <button class="btn-add" onclick="addToCart('Custard Apple')">ADD</button>
+    </div>
+  </div>
+
+  <div class="card" data-category="fruits">
+    <img src="muskmelon.jpeg" alt="Muskmelon">
+    <h3>Muskmelon</h3>
+    <p>Price: ₹30 (1kg)</p>
+    <div id="btn-container-Muskmelon">
+      <button class="btn-add" onclick="addToCart('Muskmelon')">ADD</button>
+    </div>
+  </div>
+
+  <div class="card" data-category="fruits">
+    <img src="indian-jujube.jpeg" alt="Indian Jujube">
+    <h3>Indian Jujube</h3>
+    <p>Price: ₹80 (1kg)</p>
+    <div id="btn-container-Indian Jujube">
+      <button class="btn-add" onclick="addToCart('Indian Jujube')">ADD</button>
+    </div>
+  </div>
+
+  <div class="card" data-category="fruits">
+    <img src="strawberry.jpeg" alt="Strawberry">
+    <h3>Strawberry</h3>
+    <p>Price: ₹110 (250g)</p>
+    <div id="btn-container-Strawberry">
+      <button class="btn-add" onclick="addToCart('Strawberry')">ADD</button>
+    </div>
+  </div>
 </div>
 
 <div id="floatingCartBar" class="floating-cart-bar" onclick="showCart()">
@@ -791,7 +877,16 @@
     "Dried Kiwi": 210,
     "Prunes": 235,
     "Apricots": 220,
-    "Figs": 350
+    "Figs": 350,
+    "Green Grapes": 90,
+    "Banana": 60,
+    "Mango": 150,
+    "Pineapple": 60,
+    "Sapota": 60,
+    "Custard Apple": 110,
+    "Muskmelon": 30,
+    "Indian Jujube": 80,
+    "Strawberry": 110
   };
   
   let cart = [];
@@ -812,9 +907,16 @@
       const price = prices[name];
       if (price === undefined) return;
 
+      const category = card.getAttribute('data-category');
       const isBag = name.includes('Rice Bag');
-      const isDryFruit = card.getAttribute('data-category') === 'dry-fruits';
-      const suffix = isBag ? ' (25kg Bag)' : (isDryFruit ? ' (250g)' : '');
+      const isDryFruit = category === 'dry-fruits';
+      const isFruit = category === 'fruits';
+
+      let suffix = '';
+      if (isBag) suffix = ' (25kg Bag)';
+      else if (isDryFruit || name === 'Strawberry') suffix = ' (250g)';
+      else if (isFruit) suffix = ' (1kg)';
+
       priceEl.textContent = `Price: ₹${price}${suffix}`;
     });
   }
