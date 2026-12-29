@@ -517,7 +517,7 @@
   <div class="welcome-card">
     <h1 class="welcome-title">Welcome to Mana Ooru Market</h1>
     <div class="welcome-company">SSS GARS PVT LTD</div>
-    <p class="welcome-subtitle">Fresh Kitchen Needs, Dry Fruits, Fruits & Pickles</p>
+    <p class="welcome-subtitle">Fresh Kitchen Needs, Dry Fruits, Fruits, Pickles & Devotional</p>
   </div>
   <div class="welcome-footer">
     <div class="creator-badge">
@@ -565,6 +565,10 @@
   <div class="category-tab" onclick="selectCategory('pickles', this)">
     <span class="category-icon">🫙</span>
     <span>Pickles</span>
+  </div>
+  <div class="category-tab" onclick="selectCategory('devotional', this)">
+    <span class="category-icon">🪔</span>
+    <span>Devotional</span>
   </div>
 </div>
 
@@ -1267,6 +1271,115 @@
       <button class="btn-add" onclick="addToCart('Fish Pickle')">ADD</button>
     </div>
   </div>
+
+  <!-- DEVOTIONAL CATEGORY -->
+  <div class="card" data-category="devotional">
+    <img src="camphor.jpeg" alt="Camphor">
+    <h3>Camphor</h3>
+    <p>Price: ₹90</p>
+    <div id="btn-container-Camphor">
+      <button class="btn-add" onclick="addToCart('Camphor')">ADD</button>
+    </div>
+  </div>
+
+  <div class="card" data-category="devotional">
+    <img src="agarabatti.jpeg" alt="Incense Sticks (Agarabatti)">
+    <h3>Incense Sticks (Agarabatti)</h3>
+    <p>Price: ₹70</p>
+    <div id="btn-container-Incense Sticks (Agarabatti)">
+      <button class="btn-add" onclick="addToCart('Incense Sticks (Agarabatti)')">ADD</button>
+    </div>
+  </div>
+
+  <div class="card" data-category="devotional">
+    <img src="turmeric-powder.jpeg" alt="Turmeric Powder">
+    <h3>Turmeric Powder</h3>
+    <p>Price: ₹75</p>
+    <div id="btn-container-Turmeric Powder">
+      <button class="btn-add" onclick="addToCart('Turmeric Powder')">ADD</button>
+    </div>
+  </div>
+
+  <div class="card" data-category="devotional">
+    <img src="kumkum.jpeg" alt="Kumkum">
+    <h3>Kumkum</h3>
+    <p>Price: ₹60</p>
+    <div id="btn-container-Kumkum">
+      <button class="btn-add" onclick="addToCart('Kumkum')">ADD</button>
+    </div>
+  </div>
+
+  <div class="card" data-category="devotional">
+    <img src="chandan.jpeg" alt="Sandalwood Paste (Chandan)">
+    <h3>Sandalwood Paste (Chandan)</h3>
+    <p>Price: ₹120</p>
+    <div id="btn-container-Sandalwood Paste (Chandan)">
+      <button class="btn-add" onclick="addToCart('Sandalwood Paste (Chandan)')">ADD</button>
+    </div>
+  </div>
+
+  <div class="card" data-category="devotional">
+    <img src="sambrani-dhoop-sticks.jpeg" alt="Sambrani Dhoop Sticks">
+    <h3>Sambrani Dhoop Sticks</h3>
+    <p>Price: ₹110</p>
+    <div id="btn-container-Sambrani Dhoop Sticks">
+      <button class="btn-add" onclick="addToCart('Sambrani Dhoop Sticks')">ADD</button>
+    </div>
+  </div>
+
+  <div class="card" data-category="devotional">
+    <img src="cotton-wicks.jpeg" alt="Cotton Wicks">
+    <h3>Cotton Wicks</h3>
+    <p>Price: ₹50</p>
+    <div id="btn-container-Cotton Wicks">
+      <button class="btn-add" onclick="addToCart('Cotton Wicks')">ADD</button>
+    </div>
+  </div>
+
+  <div class="card" data-category="devotional">
+    <img src="pooja-oil.jpeg" alt="Pooja Oil">
+    <h3>Pooja Oil</h3>
+    <p>Price: ₹140</p>
+    <div id="btn-container-Pooja Oil">
+      <button class="btn-add" onclick="addToCart('Pooja Oil')">ADD</button>
+    </div>
+  </div>
+
+  <div class="card" data-category="devotional">
+    <img src="match-box.jpeg" alt="Match Box">
+    <h3>Match Box</h3>
+    <p>Price: ₹30</p>
+    <div id="btn-container-Match Box">
+      <button class="btn-add" onclick="addToCart('Match Box')">ADD</button>
+    </div>
+  </div>
+
+  <div class="card" data-category="devotional">
+    <img src="pooja-bell.jpeg" alt="Pooja Bell">
+    <h3>Pooja Bell</h3>
+    <p>Price: ₹250</p>
+    <div id="btn-container-Pooja Bell">
+      <button class="btn-add" onclick="addToCart('Pooja Bell')">ADD</button>
+    </div>
+  </div>
+
+  <div class="card" data-category="devotional">
+    <img src="ghee.jpeg" alt="Ghee">
+    <h3>Ghee</h3>
+    <p>Price: ₹320</p>
+    <div id="btn-container-Ghee">
+      <button class="btn-add" onclick="addToCart('Ghee')">ADD</button>
+    </div>
+  </div>
+
+  <div class="card" data-category="devotional">
+    <img src="dhoop-cones.jpeg" alt="Dhoop Cones">
+    <h3>Dhoop Cones</h3>
+    <p>Price: ₹95</p>
+    <div id="btn-container-Dhoop Cones">
+      <button class="btn-add" onclick="addToCart('Dhoop Cones')">ADD</button>
+    </div>
+  </div>
 </div>
 
 <footer class="site-footer">
@@ -1464,7 +1577,19 @@
     "Prawn Pickle": 450,
     "Gongura Prawn Pickle": 480,
     "Crab Pickle": 520,
-    "Fish Pickle": 420
+    "Fish Pickle": 420,
+    "Camphor": 90,
+    "Incense Sticks (Agarabatti)": 70,
+    "Turmeric Powder": 75,
+    "Kumkum": 60,
+    "Sandalwood Paste (Chandan)": 120,
+    "Sambrani Dhoop Sticks": 110,
+    "Cotton Wicks": 50,
+    "Pooja Oil": 140,
+    "Match Box": 30,
+    "Pooja Bell": 250,
+    "Ghee": 320,
+    "Dhoop Cones": 95
   };
   
   let cart = [];
